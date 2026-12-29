@@ -1,0 +1,1 @@
+{"name": "pi-modes", "version": "0.1.0", "description": "Pi extension: chat/code/review modes as presets (system prompt, tools, model, thinking level), with model-callable switch_mode and list_modes tools", "type": "module", "main": "index.ts", "pi": {"extensions": ["./index.ts"]}, "keywords": ["pi-package", "pi-extension", "pi-web-plugin", "modes", "presets"]}
