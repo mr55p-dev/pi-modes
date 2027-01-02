@@ -137,7 +137,21 @@ pi install npm:pi-modes
 ln -s /path/to/pi-modes ~/.pi/agent/extensions/pi-modes
 ```
 
-The server plugin is declared in `package.json` under `piWeb.plugins` and is
-picked up by pi-web automatically (machine-specific, enabled by default).
+The server plugin is declared in `package.json` under `piWeb.plugins`
+(machine-specific, enabled by default), but the gateway only loads it when the
+package is registered with its plugin catalog. Register the package directory in
+the `packages` list of `~/.pi/agent/settings.json`:
+
+```json
+{
+  "packages": [
+    "/path/to/pi-modes"
+  ]
+}
+```
+
+Alternatively, symlink the package directory into `~/.pi-web/plugins/`. Either
+way, restart the pi-web server so the catalog re-discovers it.
+
 No browser entry is needed: the API is consumed over the plugin-backend
 routes above, not through the pi-web UI.
